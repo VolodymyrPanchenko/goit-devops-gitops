@@ -1,20 +1,20 @@
-# GoIT DevOps GitOps repository
+# GitOps-репозиторій GoIT DevOps
 
-Helm chart for the Django application from GoIT DevOps lesson 7, reused for lessons 8-9.
+Helm-чарт Django-застосунку із заняття 7 GoIT DevOps, який повторно використовується для занять 8–9.
 
-- Chart: `charts/django-app`.
-- GitOps branch: `main`.
-- Jenkins builds the application from `VolodymyrPanchenko/goit_devops`, pushes the image to ECR, then commits only `image.tag` in `charts/django-app/values.yaml` here.
-- Argo CD will watch this chart on `main` and deploy it to the existing EKS cluster, namespace `default`, with release name `django-app`.
-- PostgreSQL, its `postgres` Secret and Metrics Server are existing cluster dependencies; this chart does not install them.
+- Чарт: `charts/django-app`.
+- Гілка для GitOps: `main`.
+- Jenkins збирає застосунок із `VolodymyrPanchenko/goit_devops`, публікує образ в ECR, а потім зберігає тут коміт зі зміною лише `image.tag` у `charts/django-app/values.yaml`.
+- Argo CD стежитиме за цим чартом у гілці `main` та розгортатиме його в наявному кластері EKS, у просторі імен `default`, з ім'ям релізу `django-app`.
+- PostgreSQL, його Secret `postgres` і Metrics Server є наявними залежностями у кластері; цей чарт їх не встановлює.
 
-The chart is initially copied without changes, including image tag `1.1`. The GitHub token belongs in Jenkins Credentials, never in this repository.
+Спочатку чарт скопійовано без змін, зокрема з тегом образу `1.1`. Токен GitHub потрібно зберігати в облікових даних Jenkins, а не в цьому репозиторії.
 
-Local checks:
+Локальні перевірки:
 
 ```sh
 helm lint ./charts/django-app --strict
 helm template django-app ./charts/django-app --namespace default
 ```
 
-Argo CD is not configured yet. Do not deploy this chart separately once Argo CD manages the application.
+Argo CD ще не налаштовано. Після передачі застосунку під керування Argo CD не розгортайте цей чарт окремо вручну.
