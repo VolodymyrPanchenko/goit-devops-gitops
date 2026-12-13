@@ -3,7 +3,7 @@ replicaCount: 2
 image:
   repository: 120569629086.dkr.ecr.us-west-2.amazonaws.com/lesson-5-ecr
   pullPolicy: IfNotPresent
-  tag: "e6d001858ee6-4"
+  tag: "0cc0e4c1d55a-5"
 imagePullSecrets: []
 nameOverride: ''
 fullnameOverride: ''
